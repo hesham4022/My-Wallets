@@ -8,11 +8,10 @@ import 'package:first_task/screens/home_page.dart';
 import 'package:first_task/screens/screens_of_NavBar_inHomePage/details_page.dart';
 import 'package:first_task/screens/screens_of_NavBar_inHomePage/calender_page.dart';
 import 'package:first_task/screens/screens_of_NavBar_inHomePage/nav_bar_screen.dart';
-
 import 'package:first_task/screens/screens_of_NavBar_inHomePage/wallet_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hive/hive.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -49,6 +48,16 @@ class MyApp extends StatelessWidget {
                 FetchwalletCubit()..fetchAllWallets()),
       ],
       child: MaterialApp(
+        locale: const Locale('ar', 'EG'),
+        supportedLocales: const [
+          Locale('ar', 'EG'),
+          Locale('en', 'US'),
+        ],
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           splashFactory: NoSplash.splashFactory,

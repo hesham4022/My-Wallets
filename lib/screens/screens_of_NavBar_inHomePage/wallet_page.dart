@@ -1,11 +1,8 @@
 import 'package:first_task/custom_widget/custom_wallet_page/circular_shape.dart';
-import 'package:first_task/custom_widget/custom_wallet_page/custome_form_buttonsheet.dart';
-import 'package:first_task/custom_widget/custom_widget_of_homePage/main_appBar.dart';
 import 'package:first_task/helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:first_task/cubits/cubit/fetchwallet/fetchwallet_cubit.dart';
-import 'package:first_task/cubits/cubit/addwallet/addwallet_cubit.dart';
 
 class WalletPage extends StatefulWidget {
   const WalletPage({super.key});
@@ -140,7 +137,8 @@ class _WalletPageState extends State<WalletPage> {
                                         },
                                       ),
                                       const SizedBox(width: 8),
-                                      const Icon(Icons.edit, color: Colors.red),
+                                      const Icon(Icons.edit,
+                                          color: Colors.white),
                                     ],
                                   ),
                                   const SizedBox(height: 16),

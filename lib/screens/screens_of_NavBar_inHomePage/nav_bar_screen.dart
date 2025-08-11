@@ -1,4 +1,4 @@
-// importاتك عادية هنا
+import 'package:first_task/custom_widget/custom_widget_of_homePage/main_appBar.dart';
 import 'package:first_task/screens/home_page.dart';
 import 'package:first_task/screens/screens_of_NavBar_inHomePage/calender_page.dart';
 import 'package:first_task/screens/screens_of_NavBar_inHomePage/details_page.dart';
@@ -18,7 +18,7 @@ class NavBarPage extends StatefulWidget {
 }
 
 class _NavBarPageState extends State<NavBarPage> {
-  int _selectedIndex = 2;
+  int _selectedIndex = 3;
 
   static const List<Widget> _pages = <Widget>[
     DetailsPage(),
@@ -37,21 +37,22 @@ class _NavBarPageState extends State<NavBarPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xff2d2d49),
-      appBar: AppBar(
-        backgroundColor: const Color(0xff2d2d49),
-        centerTitle: true,
-        title: const Text(
-          "مذّخر",
-          style: TextStyle(
-            color: Color(0xFF00FF00),
-            fontSize: 24,
-            fontFamily: 'Cairo',
-            letterSpacing: 1.0,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        leading: const Icon(Icons.menu, color: Colors.white),
-      ),
+      appBar: _selectedIndex == 3
+          ? MainAppBar(icon: Icons.person)
+          : AppBar(
+              backgroundColor: const Color(0xff2d2d49),
+              centerTitle: true,
+              title: Text(
+                "مذّخر",
+                style: TextStyle(
+                  color: Color(0xFF00FF00),
+                  fontSize: 24,
+                  fontFamily: 'Cairo',
+                  letterSpacing: 1.0,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
       body: _pages[_selectedIndex],
       floatingActionButton: _selectedIndex == 2
           ? FloatingActionButton(

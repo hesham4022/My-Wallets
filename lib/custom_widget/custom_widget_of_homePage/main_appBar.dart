@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 
-class MainAppBar extends StatelessWidget {
-  const MainAppBar({super.key, this.icon});
+class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final IconData icon;
 
-  final IconData? icon;
+  const MainAppBar({super.key, required this.icon});
+
   @override
   Widget build(BuildContext context) {
     return AppBar(
       backgroundColor: const Color(0xff2d2d49),
       centerTitle: true,
-      title: Text(
+      title: const Text(
         "مذّخر",
         style: TextStyle(
           color: Color(0xFF00FF00),
@@ -19,10 +20,10 @@ class MainAppBar extends StatelessWidget {
           fontWeight: FontWeight.bold,
         ),
       ),
-      leading: Icon(
-        icon,
-        color: Colors.white,
-      ),
+      leading: Icon(icon, color: Colors.white),
     );
   }
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }
