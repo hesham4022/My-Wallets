@@ -2,10 +2,6 @@
 
 part of 'wallet_model.dart';
 
-// **************************************************************************
-// TypeAdapterGenerator
-// **************************************************************************
-
 class WalletModelAdapter extends TypeAdapter<WalletModel> {
   @override
   final int typeId = 1;
@@ -19,35 +15,41 @@ class WalletModelAdapter extends TypeAdapter<WalletModel> {
     return WalletModel(
       id: fields[0] as String?,
       name: fields[1] as String,
-      amount: fields[2] as double,
+      amount: (fields[2] as num).toDouble(),
       createdAt: fields[3] as String,
       walletType: fields[4] as String,
-      progress: fields[5] as double,
+      progress: fields[5] == null ? 0 : (fields[5] as num).toDouble(),
       colorValue: fields[6] as int,
       iconName: fields[7] as String?,
+      targetAmount: fields[8] == null ? 0 : (fields[8] as num).toDouble(),
+      isSystem: fields[9] == null ? false : fields[9] as bool,
     );
   }
 
   @override
   void write(BinaryWriter writer, WalletModel obj) {
     writer
-      ..writeByte(8)
+      ..writeByte(10)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
       ..write(obj.name)
       ..writeByte(2)
-      ..write(obj.amount)
+      ..write(obj.balance)
       ..writeByte(3)
       ..write(obj.createdAt)
       ..writeByte(4)
       ..write(obj.walletType)
       ..writeByte(5)
-      ..write(obj.progress)
+      ..write(obj.legacyProgress)
       ..writeByte(6)
       ..write(obj.colorValue)
       ..writeByte(7)
-      ..write(obj.iconName);
+      ..write(obj.iconName)
+      ..writeByte(8)
+      ..write(obj.targetAmount)
+      ..writeByte(9)
+      ..write(obj.isSystem);
   }
 
   @override

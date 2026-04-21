@@ -2,10 +2,6 @@
 
 part of 'card_model.dart';
 
-// **************************************************************************
-// TypeAdapterGenerator
-// **************************************************************************
-
 class CardModelAdapter extends TypeAdapter<CardModel> {
   @override
   final int typeId = 0;
@@ -17,7 +13,7 @@ class CardModelAdapter extends TypeAdapter<CardModel> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return CardModel(
-      amount: fields[0] as double,
+      amount: (fields[0] as num).toDouble(),
       bank: fields[1] as String,
       cardNumber: fields[2] as String,
       color: fields[3] as int,
@@ -29,7 +25,7 @@ class CardModelAdapter extends TypeAdapter<CardModel> {
     writer
       ..writeByte(4)
       ..writeByte(0)
-      ..write(obj.amount)
+      ..write(obj.balance)
       ..writeByte(1)
       ..write(obj.bank)
       ..writeByte(2)

@@ -1,26 +1,32 @@
-import 'dart:ffi';
-
+import 'package:first_task/core/helper.dart';
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 
 class BalanceIndicator extends StatelessWidget {
   final double current;
+  final double total;
   final double radius;
   final String? desText;
   final String available;
 
   BalanceIndicator({
     required this.current,
+    required this.total,
     required this.radius,
     this.desText,
     required this.available,
   });
+
   @override
   Widget build(BuildContext context) {
+    final percent = (total > 0)
+        ? (current / total).clamp(0.0, 1.0)
+        : 0.0;
+
     return CircularPercentIndicator(
       radius: radius,
       lineWidth: 5,
-      percent: current / Total,
+      percent: percent,
       animation: true,
       circularStrokeCap: CircularStrokeCap.round,
       progressColor: Colors.lightBlueAccent,
@@ -39,7 +45,7 @@ class BalanceIndicator extends StatelessWidget {
           ),
           SizedBox(height: 5),
           Text(
-            "$current",
+            formatMoney(current),
             style: TextStyle(
               fontSize: 20,
               color: Colors.white,
@@ -51,5 +57,3 @@ class BalanceIndicator extends StatelessWidget {
     );
   }
 }
-
-double Total = 7000;

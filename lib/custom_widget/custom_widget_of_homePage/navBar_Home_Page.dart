@@ -1,7 +1,7 @@
-import 'package:first_task/screens/home_page.dart';
-import 'package:first_task/screens/screens_of_NavBar_inHomePage/calender_page.dart';
-import 'package:first_task/screens/screens_of_NavBar_inHomePage/details_page.dart';
-import 'package:first_task/screens/screens_of_NavBar_inHomePage/wallet_page.dart';
+import 'package:first_task/Fetuers/Home/pages/home_page.dart';
+import 'package:first_task/Fetuers/celender/pages/calender_page.dart';
+import 'package:first_task/Fetuers/details/pages/details_page.dart';
+import 'package:first_task/Fetuers/wallets/pages/wallet_page.dart';
 import 'package:flutter/material.dart';
 
 class CustomNavBar extends StatelessWidget {
